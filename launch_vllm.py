@@ -32,7 +32,7 @@ def get_available_models(configs_dir: Path) -> Dict[str, Path]:
 def build_vllm_command(config: Dict[str, Any], api_key: str) -> list:
     """Build the vLLM command from configuration."""
     cmd = [
-        "python", "-m", "vllm.entrypoints.openai.api_server",
+        "python3", "-m", "vllm.entrypoints.openai.api_server",
         "--host", "0.0.0.0",
         "--port", "8000",
         "--model", config["model_id"],

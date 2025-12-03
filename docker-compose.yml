@@ -13,7 +13,8 @@ services:
       - VLLM_API_KEY=${VLLM_API_KEY:-token-abc123}
       - PYTHONUNBUFFERED=1
     working_dir: /app
-    command: python launch_vllm.py ${MODEL_KEY:-ministral-3-8b-instruct}
+    entrypoint: ["python3"]
+    command: ["launch_vllm.py", "${MODEL_KEY:-ministral-3-8b-instruct}"]
     restart: unless-stopped
     deploy:
       resources:

@@ -10,13 +10,16 @@ vllm_args:
   load_format: mistral
   enable_auto_tool_choice: true
   tool_call_parser: mistral
-  max_model_len: 262144
+  max_model_len: 8192
+  gpu_memory_utilization: 0.90
   trust_remote_code: false
 
 # Hardware requirements
+# ⚠️ REQUIRES 16GB+ VRAM - Vision encoder uses ~2GB extra during init
+# ❌ Does NOT fit on RTX 4070 (12GB) - use ministral-3-3b-instruct or ministral-8b-instruct-2410 instead
 hardware:
-  min_vram_gb: 12
-  recommended_gpu: H100, A100, H200
+  min_vram_gb: 16
+  recommended_gpu: RTX 4090 (24GB), A100 (40GB), H100 (80GB)
   precision: FP8
 
 # Model capabilities

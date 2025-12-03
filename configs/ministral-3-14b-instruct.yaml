@@ -10,13 +10,16 @@ vllm_args:
   load_format: mistral
   enable_auto_tool_choice: true
   tool_call_parser: mistral
-  max_model_len: 262144
+  max_model_len: 8192
+  gpu_memory_utilization: 0.90
   trust_remote_code: false
 
 # Hardware requirements
+# ⚠️ REQUIRES 24GB+ VRAM
+# ❌ Does NOT fit on RTX 4070/4080 - requires RTX 4090 or better
 hardware:
-  min_vram_gb: 20
-  recommended_gpu: H100, H200, A100
+  min_vram_gb: 24
+  recommended_gpu: RTX 4090 (24GB), A100 (40GB), H100 (80GB)
   precision: FP8
 
 # Model capabilities

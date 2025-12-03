@@ -20,13 +20,21 @@ MODEL_KEY=ministral-3-8b-instruct docker compose up
 
 ## 📚 Available Models
 
-| Model Key | Description | VRAM Min | Precision |
-|-----------|-------------|----------|-----------|
-| `ministral-3-3b-instruct` | Smallest model with vision | 6 GB | FP8 |
-| `ministral-3-8b-instruct` | Balanced model with vision | 12 GB | FP8 |
-| `ministral-3-14b-instruct` | Largest model with vision | 20 GB | FP8 |
-| `ministral-3-8b-reasoning` | Reasoning-capable model | 16 GB | BF16 |
-| `qwen3-8b-instruct` | Qwen 3 VL 8B with vision | 16 GB | BF16 |
+### ✅ Works on RTX 4070 / 12GB VRAM
+
+| Model Key | Description | VRAM | Context |
+|-----------|-------------|------|---------|
+| `ministral-3-3b-instruct` | 3B with vision | ~10 GB | 16K |
+| `ministral-8b-instruct-2410` | 8B text-only (no vision) | ~10 GB | 32K |
+
+### ⚠️ Requires 16GB+ VRAM (RTX 4090, A100, etc.)
+
+| Model Key | Description | VRAM | Context |
+|-----------|-------------|------|---------|
+| `ministral-3-8b-instruct` | 8B with vision | ~16 GB | 8K |
+| `ministral-3-8b-reasoning` | 8B reasoning (BF16) | ~20 GB | 8K |
+| `ministral-3-14b-instruct` | 14B with vision | ~24 GB | 8K |
+| `qwen3-8b-instruct` | Qwen 3 VL 8B | ~16 GB | 32K |
 
 ### List/Info Commands
 

@@ -1,0 +1,43 @@
+name: ministral-8b-instruct-2410
+description: Ministral 8B Instruct (Oct 2024) - Text-only model, no vision encoder
+model_id: mistralai/Ministral-8B-Instruct-2410
+served_model_name: ministral-8b-instruct
+
+# vLLM specific parameters
+vllm_args:
+  tokenizer_mode: mistral
+  config_format: mistral
+  load_format: mistral
+  enable_auto_tool_choice: true
+  tool_call_parser: mistral
+  max_model_len: 32768
+  gpu_memory_utilization: 0.90
+  trust_remote_code: false
+
+# Hardware requirements
+# ✅ WORKS ON: RTX 4070/4070 Super (12GB), RTX 3090, RTX 4080
+# This model has NO vision encoder - much lighter than Ministral-3 with vision
+hardware:
+  min_vram_gb: 10
+  recommended_gpu: RTX 4070, RTX 3090, RTX 4090, A100
+  precision: BF16
+
+# Model capabilities (NO VISION)
+capabilities:
+  - multilingual
+  - function_calling
+  - system_prompt
+  - agentic
+
+# Supported languages
+languages:
+  - en
+  - fr
+  - es
+  - de
+  - it
+  - pt
+  - zh
+  - ja
+  - ru
+  - ko
