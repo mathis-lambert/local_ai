@@ -1,0 +1,40 @@
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    env_file: .env
+    ports:
+      - "${VLLM_PORT:-8000}:8000"
+    volumes:
+      - ./models:/models
+      - ./configs:/configs
+      - ./launch_vllm.py:/app/launch_vllm.py
+    environment:
+      - MODEL_KEY=${MODEL_KEY:-ministral-3-8b-instruct}
+      - VLLM_API_KEY=${VLLM_API_KEY:-token-abc123}
+      - PYTHONUNBUFFERED=1
+    working_dir: /app
+    command: python launch_vllm.py ${MODEL_KEY:-ministral-3-8b-instruct}
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  webui:
+    image: ghcr.io/open-webui/open-webui:main
+    pull_policy: always
+    depends_on:
+      - vllm
+    environment:
+      OPENAI_API_BASE_URL: http://vllm:8000/v1
+      OPENAI_API_KEY: ${VLLM_API_KEY:-token-abc123}
+      DEFAULT_MODEL: ${MODEL_KEY:-ministral-3-8b-instruct}
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY}
+    ports:
+      - "${WEBUI_PORT:-3000}:8080"
+    volumes:
+      - ./data/webui:/app/backend/data
+    restart: unless-stopped

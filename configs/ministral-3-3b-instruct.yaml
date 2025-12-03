@@ -1,0 +1,42 @@
+name: ministral-3-3b-instruct
+description: Ministral 3 3B Instruct - Smallest model with vision capabilities
+model_id: mistralai/Ministral-3-3B-Instruct-2512
+served_model_name: ministral-3-3b-instruct
+
+# vLLM specific parameters
+vllm_args:
+  tokenizer_mode: mistral
+  config_format: mistral
+  load_format: mistral
+  enable_auto_tool_choice: true
+  tool_call_parser: mistral
+  max_model_len: 262144
+  trust_remote_code: false
+
+# Hardware requirements
+hardware:
+  min_vram_gb: 6
+  recommended_gpu: RTX 3090, RTX 4090, A100
+  precision: FP8
+
+# Model capabilities
+capabilities:
+  - vision
+  - multilingual
+  - function_calling
+  - system_prompt
+  - agentic
+
+# Supported languages
+languages:
+  - en
+  - fr
+  - es
+  - de
+  - it
+  - pt
+  - nl
+  - zh
+  - ja
+  - ko
+  - ar

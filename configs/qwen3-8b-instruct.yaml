@@ -1,0 +1,31 @@
+name: qwen3-8b-instruct
+description: Qwen 3 VL 8B Instruct - Alternative 8B model with vision
+model_id: Qwen/Qwen3-VL-8B-Instruct
+served_model_name: qwen3-8b-instruct
+
+# Supported languages
+languages:
+  - en
+  - zh
+  - ja
+  - ko
+  - fr
+  - es
+  - de
+
+# vLLM specific parameters
+vllm_args:
+  trust_remote_code: true
+  max_model_len: 32768
+
+# Hardware requirements
+hardware:
+  min_vram_gb: 16
+  recommended_gpu: A100, H100
+  precision: BF16
+
+# Model capabilities
+capabilities:
+  - vision
+  - multilingual
+  - function_calling

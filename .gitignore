@@ -1,0 +1,23 @@
+# Environment
+.env
+
+# Model cache
+models/
+!models/.gitkeep
+
+# WebUI data
+data/
+!data/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
